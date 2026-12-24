@@ -146,6 +146,7 @@ The column "UI" shows the actions which the table dispatches itself in response 
 | <code class="action">'MoveFocusedDown'</code><br/><code class="creator">moveFocusedDown(<wbr/>settings?)</code> | <code class="action">{<br/>type: 'MoveFocusedDown',<br/>settings?: { end?: boolean; }<br/>}</code> | no | Move focused one cell down |
 | <code class="action">'MoveFocusedLeft'</code><br/><code class="creator">moveFocusedLeft(<wbr/>settings?)</code> | <code class="action">{<br/>type: 'MoveFocusedLeft',<br/>settings?: { end?: boolean; }<br/>}</code> | no | Move focused one cell left |
 | <code class="action">'MoveFocusedRight'</code><br/><code class="creator">moveFocusedRight(<wbr/>settings?)</code> | <code class="action">{<br/>type: 'MoveFocusedRight',<br/>settings?: { end?: boolean; }<br/>}</code> | no | Move focused one cell right |
+| <code class="action">'CopyCell'</code><br/><code class="creator">copyCell(<wbr/>rowKeyValue, columnKey, value)</code> | <code class="action">{<br/>type: 'CopyCell',<br/>rowKeyValue: unknown,<br/>columnKey: string,<br/>value: string<br/>}</code> | yes | Fires when the focused cell is copied by Ctrl/Cmd+C. _value_ is the text shown in the cell |
 
 ### Single action
 
