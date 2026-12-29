@@ -35,9 +35,9 @@ The props of the `Table` component, grouped by feature. Only `columns`, `data` a
 
 | Name | Type | Description |
 | --- | --- | --- |
-| sortingMode | <code>'none'<br/>'single'<br/>'singleTripleState'<br/>'singleRemote'<br/>'singleTripleStateRemote'<br/>'multipleRemote'<br/>'multipleTripleStateRemote'</code> | Sorting mode. <br/>*Remote* - means only grid elements are updated but data should be sorted outside of the grid. <br/>*TripleState* - means: "ascend - descend - no sorting" (Demo: [Sorting Example](https://komarovalexander.github.io/ka-table/#/sorting)) |
+| sortingMode | <code>'none'<br/>'single'<br/>'singleTripleState'<br/>'singleRemote'<br/>'singleTripleStateRemote'<br/>'multiple'<br/>'multipleTripleState'<br/>'multipleRemote'<br/>'multipleTripleStateRemote'</code> | Sorting mode. <br/>*Remote* - means only grid elements are updated but data should be sorted outside of the grid. <br/>*TripleState* - means: "ascend - descend - no sorting" <br/>*Multiple* - means: the rows are sorted by several columns, a click on a header adds its column to the sorted ones, `sortIndex` of the column is its priority. Only the *TripleState* modes remove a column from the sorted ones by a click (Demo: [Sorting Example](https://komarovalexander.github.io/ka-table/#/sorting), [Sorting Multiple](https://komarovalexander.github.io/ka-table/#/sorting-multiple)) |
 | sort | <code>(props: { column: </code>[<code>Column</code>](#column)<code> }) =&gt; ((valueA: unknown, valueB: unknown, rowDataA: TData, rowDataB: TData) =&gt; number) &#124; void</code> | Returns the comparator of the sorted column, as the one of `Array.prototype.sort`: e.g. `Intl.Collator().compare` or `(a, b) => a - b`. It sorts in the direction of the column (Demo: [Sorting Custom Logic](https://komarovalexander.github.io/ka-table/#/sorting-custom-logic)) |
-| extendedSort | <code>(data: TData[], columns: </code>[<code>Column</code>](#column)<code>[]) =&gt; TData[]</code> | Sorts the data instead of the default sorting (Demo: [Sorting Extended](https://komarovalexander.github.io/ka-table/#/sorting-extended)) |
+| extendedSort | <code>(data: TData[], columns: </code>[<code>Column</code>](#column)<code>[]) =&gt; TData[]</code> | Sorts the data after the default sorting: it gets the rows sorted by `sortingMode` (not sorted in the *Remote* modes) (Demo: [Sorting Extended](https://komarovalexander.github.io/ka-table/#/sorting-extended)) |
 
 ### Filtering and search
 
@@ -134,7 +134,7 @@ The props of the `Table` component, grouped by feature. Only `columns`, `data` a
 | isSortable | <code>boolean</code> | Specifies can a column be sorted or not (Demo: [Sorting](https://komarovalexander.github.io/ka-table/#/sorting)) |
 | key | <code>string</code> | Mandatory field, specifies unique key for the column |
 | sortDirection | <code>'ascend'<br/>'descend'</code> | Sets the direction of sorting for the column (Demo: [Sorting](https://komarovalexander.github.io/ka-table/#/sorting)) |
-| sortIndex | <code>number</code> | The priority of the column for sorting (Demo: [Sorting](https://komarovalexander.github.io/ka-table/#/sorting)) |
+| sortIndex | <code>number</code> | The priority of the column for sorting by several columns, starts from 1 (Demo: [Sorting Multiple](https://komarovalexander.github.io/ka-table/#/sorting-multiple)) |
 | style | <code>CSSProperties</code> | Sets the style options of the elements |
 | title | <code>string</code> | Specifies the text of the header |
 | visible | <code>boolean</code> | Shows/Hides columns |
