@@ -1,7 +1,7 @@
 ---
-title: "ka-table - React table component"
-description: "Open source React table component: sorting, filtering, grouping, editing, paging and virtual scrolling out of the box, with full control over the state."
-keywords: ka-table, react table, react data grid, table component, sorting, filtering, grouping, editing, virtual scrolling
+title: "ka-table - Fully Free Lightweight React Data Grid (MIT)"
+description: "Free, open source React table and data grid (MIT): sorting, filtering, grouping, tree data, editing and virtual scrolling in 30 KB gzipped. No paid edition."
+keywords: ka-table, react table, react data grid, free react data grid, open source, MIT, table component, sorting, filtering, grouping, editing, virtual scrolling
 hide_title: true
 toc: false
 search: include
@@ -69,6 +69,14 @@ features:
     icon: TypeScript.svg
     text: "The type of the rows is inferred from your data, and every action of the table is typed."
     docs: docs_get_started.html#typescript
+# the answers about the license and the size.
+# The size: ka-table 13.2.0, all exports of ka-table, ka-table/enums and ka-table/actionCreators in one bundle of esbuild 0.28
+# (--minify, ESM, react and react-dom are external), gzip -9: 29.7 KB; style.css, minified and gzipped: 2.6 KB
+free:
+  - "<strong>No paid edition.</strong> Grouping, tree data, fixed columns and virtual scrolling are in the same free package."
+  - "<strong>No license key.</strong> Nothing to register or activate, and no watermark on the table."
+  - "<strong>Commercial use is allowed.</strong> The <a href=\"https://github.com/komarovalexander/ka-table/blob/master/LICENSE\">MIT license</a> covers personal and commercial projects."
+  - "<strong>Lightweight.</strong> 30&nbsp;KB of JavaScript with every feature, minified and gzipped, plus 3&nbsp;KB of CSS. The only dependency is React."
 # what is new in ka-table 13
 news:
   - "<strong>Fixed columns.</strong> <code>fixed: 'left'</code> or <code>'right'</code> keeps a column at the edge while the table scrolls."
@@ -87,9 +95,9 @@ news:
     <div class="container">
       <div class="row">
         <div class="col-lg-5">
-          <p class="header-tag">Open source React component</p>
-          <h1>React Table</h1>
-          <p class="home-lead">A fast, accessible data table for React. Sorting, filtering, grouping, editing, paging and virtual scrolling work out of the box, and you take full control of the state when you need it.</p>
+          <p class="header-tag">Open source, MIT license</p>
+          <h1>Fully free React data grid</h1>
+          <p class="home-lead">ka-table is a lightweight, accessible React table component. Sorting, filtering, grouping, tree data, editing and virtual scrolling work out of the box, you control the state when you need it, and there is no paid edition.</p>
           <div class="home-actions">
             <a class="btn btn-primary" href="/docs_get_started.html">Get Started</a>
             <a class="btn btn-outline-primary" href="{{ demos }}overview">View Demos</a>
@@ -220,8 +228,16 @@ export const App = () => (
 
   <section class="home-section home-oss">
     <div class="container">
-      <h2>Free and open source</h2>
-      <p>ka-table is MIT licensed: use it in any project, commercial ones included. Issues, ideas and pull requests are welcome.</p>
+      <div class="home-section-head">
+        <p class="header-tag">MIT license</p>
+        <h2>Free and open source</h2>
+        <p>Every feature of ka-table is in one open source package. Issues, ideas and pull requests are welcome.</p>
+      </div>
+      <ul class="home-news">
+        {% for item in page.free %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
       <div class="home-actions">
         <a class="btn btn-primary" href="{{ repo }}">Star on GitHub</a>
         <a class="btn btn-outline-primary" href="{{ repo }}/issues">Report an issue</a>
