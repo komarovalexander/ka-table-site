@@ -1968,6 +1968,9 @@ body > .docs-navbar {
 .home-news strong {
     color: #1E266D;
 }
+.home-news a {
+    color: #1D66FF;
+}
 .home-news + .home-links {
     justify-content: center;
 }
@@ -1981,6 +1984,9 @@ body > .docs-navbar {
     max-width: 640px;
     margin-right: auto;
     margin-left: auto;
+}
+.home-oss .home-news {
+    text-align: left;
 }
 .home-oss .home-actions {
     justify-content: center;
@@ -1996,6 +2002,11 @@ body > .docs-navbar {
     color: #1D66FF;
 }
 
+@media (min-width: 992px) and (max-width: 1199px) {
+    .home h1 { /* two lines next to the live table */
+        font-size: 48px;
+    }
+}
 @media (max-width: 991px) {
     .home-hero {
         padding: 140px 0 90px;
